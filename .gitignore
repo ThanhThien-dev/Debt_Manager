@@ -1,0 +1,12 @@
+# Dữ liệu cá nhân: không đưa lên GitHub/Vercel
+/index.html
+/index.backup.html
+/Database/
+sao-luu-no-*.json
+# Khóa ký APK
+android/khoa.jks
+android/khoa.pass
+*.apk
+.env*
+.vercel
+node_modules
