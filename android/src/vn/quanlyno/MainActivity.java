@@ -15,6 +15,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
@@ -66,9 +67,13 @@ public class MainActivity extends Activity {
         in.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         in.setHint("ten-app.vercel.app");
         in.setText(url());
+        FrameLayout box = new FrameLayout(this);
+        int pad = Math.round(22 * getResources().getDisplayMetrics().density);
+        box.setPadding(pad, 0, pad, 0);
+        box.addView(in);
         final AlertDialog d = new AlertDialog.Builder(this).setTitle("Địa chỉ app trên Vercel")
-            .setMessage("Nhập đúng địa chỉ của bạn. Mật khẩu đồng bộ sẽ được gửi tới địa chỉ này.")
-            .setView(in).setCancelable(false).setPositiveButton("Mở", null).create();
+            .setMessage("Chỉ cần nhập một lần. Dữ liệu sẽ đồng bộ với địa chỉ này.")
+            .setView(box).setCancelable(false).setPositiveButton("Mở", null).create();
         d.show();
         d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String host = Uri.parse("https://" + in.getText().toString().trim().replaceFirst("(?i)^https?://", "")).getHost();
